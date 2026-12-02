@@ -99,3 +99,7 @@ nav{position:relative;flex-wrap:wrap;gap:12px;padding:16px 6vw;background:#061e2
 .footer-name.footer-slide-ready{transform:translateX(105vw);transition:transform 1.25s cubic-bezier(.22,1,.36,1);}
 .footer-name.footer-slide-ready.footer-slide-visible{transform:translateX(0);}
 @media(prefers-reduced-motion:reduce){.footer-name.footer-slide-ready{transform:none;transition:none;}}
+
+/* Responsive fix: make the hero the containing block so its overflow:hidden
+   clips the zoom/parallax of the background image (prevents sideways scroll). */
+.hero{position:relative}

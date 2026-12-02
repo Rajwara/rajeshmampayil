@@ -150,11 +150,13 @@ export default function PortfolioEffects() {
       ctx.add(() => {
         gsap.from(".hero-copy > *", { y: 55, opacity: 0, stagger: 0.15, duration: 1.15, ease: "power3.out" });
         gsap.fromTo(".hero-img", { scale: 1.08 }, { scale: 1, duration: 1.8 });
-        if (innerWidth > 760)
+        // Parallax only where the hero image is a full-bleed background.
+        mm.add("(min-width: 761px)", () => {
           gsap.to(".hero-img", {
             yPercent: 13,
             scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.4 },
           });
+        });
 
         mm.add("(min-width: 901px) and (min-height: 601px)", () => {
           pin = ScrollTrigger.create({
@@ -209,25 +211,18 @@ export default function PortfolioEffects() {
     /* ---------- Pinned career card stack ---------- */
     const stack = $(".career-stack");
     const stage = stack?.querySelector<HTMLElement>(".career-stage");
-    if (
-      stack &&
-      stage &&
-      !reducedMotion &&
-      !matchMedia("(max-width:900px), (max-height:600px)").matches
-    ) {
+    if (stack && stage) {
       const cards = [...stage.querySelectorAll<HTMLElement>(".career")];
-      stack.classList.add("stack-active");
-      cards.forEach((c, i) => (c.style.zIndex = String(i + 1)));
-      cleanups.push(() => {
-        stack.classList.remove("stack-active");
-        cards.forEach((c) => (c.style.zIndex = ""));
-      });
       const hold = 0.85;
       const move = 1.05;
       const total = cards.length * hold + (cards.length - 1) * move;
       const distance = () => Math.max(240, innerHeight * 0.46) * total;
       const off = () => stage.clientHeight + 40;
-      ctx.add(() => {
+      // Pinned stack on large screens only; re-evaluated on resize/rotation so
+      // the layout switches cleanly between stacked and plain-list modes.
+      mm.add("(min-width: 901px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)", () => {
+        stack.classList.add("stack-active");
+        cards.forEach((c, i) => (c.style.zIndex = String(i + 1)));
         gsap.set(cards.slice(1), { y: off });
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -247,6 +242,10 @@ export default function PortfolioEffects() {
             { duration: hold },
           );
         });
+        return () => {
+          stack.classList.remove("stack-active");
+          cards.forEach((c) => (c.style.zIndex = ""));
+        };
       });
       on(window, "load", () => ScrollTrigger.refresh());
     }
