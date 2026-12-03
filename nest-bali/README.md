@@ -1,6 +1,7 @@
 # The Nest Bali
 
-Next.js (App Router) version of the one-page site for The Nest, Buwit, Tabanan.
+Next.js (App Router) one-page site for The Nest, Buwit, Tabanan - The Nest's content and brand
+built on the Maison Auren design (GSAP + ScrollTrigger animations, Lenis smooth scroll).
 
 ## Run locally
 
@@ -23,9 +24,12 @@ Open http://localhost:3000.
 
 ## Structure
 
-- `components/NestSite.tsx` – the whole page: markup, villa filter, villa gallery modal,
-  waitlist modal, fireflies, scroll reveals, count-ups, parallax
+- `components/NestSite.tsx` – the whole page and all animations: hero image that grows to full
+  screen, word-by-word intro, pinned horizontal villa gallery, amenity list with floating
+  hover images, expanding feature image, marquee, counters, "View" cursor, magnetic buttons,
+  villa detail modal (gallery, specs, price) and waitlist / brochure modal
 - `lib/villas.ts` – villa data (names, prices, sizes, galleries, descriptions)
-- `app/globals.css` – all styles; colours and fonts are at the top in `:root`
+- `app/globals.css` – all styles; colours are the `:root` variables at the top
+- `app/layout.tsx` – page title, description and fonts (Gilda Display + Inter Tight)
 - `app/api/leads/route.ts` – receives form submissions and forwards them
-- `public/img`, `public/fonts` – images, video and fonts
+- `public/img` – images, video and logos
